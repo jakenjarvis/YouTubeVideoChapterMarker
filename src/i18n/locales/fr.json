@@ -116,6 +116,7 @@
     "audioPrefix": "Audio :",
     "audioNone": "Aucun",
     "inspectYouTubeDescription": "Voir la description",
+    "shareYouTubeLink": "Partager le lien",
     "frameAnalysisProgress": "Analyse images {{percent}} %",
     "frameMapCount": "Index {{count}}f",
     "youtubeLoaded": "YouTube prêt",
@@ -301,6 +302,7 @@
   "youtubeModal": {
     "modalTitle": "Charger une URL YouTube & voir la description",
     "tabLoadAnother": "Charger une autre URL YouTube",
+    "tabShareLink": "Créer un lien",
     "tabInspectDescription": {
       "one": "Description ({{count}} chapitre)",
       "other": "Description ({{count}} chapitres)"
@@ -413,7 +415,35 @@
     },
     "youtubeRestrictedWithReason": "Certains détails n'ont pas pu être récupérés en raison de restrictions YouTube ({{reason}})",
     "youtubeRestrictedPrivate": "Impossible de récupérer la description car cette vidéo est privée ou soumise à une limite d'âge/de connexion.",
-    "youtubeDescriptionFetchFailed": "Impossible de récupérer la description depuis YouTube ; chargement des informations de base uniquement."
+    "youtubeDescriptionFetchFailed": "Impossible de récupérer la description depuis YouTube ; chargement des informations de base uniquement.",
+    "youtubeSharedChaptersLoaded": {
+      "one": "{{count}} chapitre chargé depuis le lien partagé.",
+      "other": "{{count}} chapitres chargés depuis le lien partagé."
+    },
+    "youtubeSharedChaptersInvalid": "Impossible de décoder les chapitres du lien partagé ; la vidéo a été chargée sans ceux-ci."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "Créer un lien",
+    "panelDesc": "Générez un lien direct ouvrant cette vidéo YouTube dans l'éditeur, avec langue fixe, temps de départ ou vos chapitres en cours.",
+    "generatedUrlLabel": "URL de partage",
+    "charCount": "{{count}} car.",
+    "copyButton": "Copier l'URL",
+    "copiedButton": "Copié",
+    "lockLocaleLabel": "Fixer la langue ({{language}})",
+    "autoImportOptionLabel": "Importer automatiquement les chapitres de la description",
+    "startTimeLabel": "Début (optionnel)",
+    "startTimePlaceholder": "01:30 ou 90",
+    "useCurrentTimeButton": "Actuel ({{timecode}})",
+    "clearStartTime": "Effacer",
+    "startTimeInvalid": "Saisissez des secondes ou mm:ss (ex. 90 ou 01:30)",
+    "includeChaptersLabel": {
+      "one": "Inclure le chapitre en cours ({{count}})",
+      "other": "Inclure les chapitres en cours ({{count}})"
+    },
+    "includeChaptersEmpty": "Inclure les chapitres en cours (0 actuellement)",
+    "includeChaptersPrivacyNote": "Les chapitres sont compressés dans le fragment #c=... de l'URL et ne sont jamais envoyés à un serveur (prioritaires sur l'import automatique).",
+    "urlLongWarning": "Cette URL dépasse 2 000 caractères et risque d'être tronquée dans certaines messageries. Utilisez « Exporter texte » pour les très longues listes.",
+    "urlOverLimitError": "Les données de chapitres dépassent la limite d'une URL. Réduisez le nombre d'entrées ou utilisez « Exporter texte »."
   },
   "sampleVideo": {
     "scene1Title": "01. Ordre du jour",

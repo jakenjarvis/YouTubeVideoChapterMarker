@@ -116,6 +116,7 @@
     "audioPrefix": "Audio:",
     "audioNone": "Keins",
     "inspectYouTubeDescription": "Beschreibung ansehen",
+    "shareYouTubeLink": "Link teilen",
     "frameAnalysisProgress": "Frame-Analyse {{percent}}%",
     "frameMapCount": "Frame-Map {{count}}f",
     "youtubeLoaded": "YouTube bereit",
@@ -298,6 +299,7 @@
   "youtubeModal": {
     "modalTitle": "YouTube-URL laden & Beschreibung prüfen",
     "tabLoadAnother": "Andere YouTube-URL laden",
+    "tabShareLink": "Link erstellen",
     "tabInspectDescription": {
       "one": "Beschreibung ({{count}} Kapitel)",
       "other": "Beschreibung ({{count}} Kapitel)"
@@ -410,7 +412,35 @@
     },
     "youtubeRestrictedWithReason": "Einige Details konnten aufgrund von YouTube-Beschränkungen nicht abgerufen werden ({{reason}})",
     "youtubeRestrictedPrivate": "Beschreibung konnte nicht abgerufen werden, da das Video privat oder alters-/anmeldebeschränkt ist.",
-    "youtubeDescriptionFetchFailed": "Beschreibung konnte nicht von YouTube abgerufen werden; es wurden nur Basisdaten geladen."
+    "youtubeDescriptionFetchFailed": "Beschreibung konnte nicht von YouTube abgerufen werden; es wurden nur Basisdaten geladen.",
+    "youtubeSharedChaptersLoaded": {
+      "one": "{{count}} Kapitel aus dem geteilten Link geladen.",
+      "other": "{{count}} Kapitel aus dem geteilten Link geladen."
+    },
+    "youtubeSharedChaptersInvalid": "Kapiteldaten im geteilten Link konnten nicht gelesen werden; es wurde nur das Video geladen."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "Link erstellen",
+    "panelDesc": "Erstellen Sie einen direkten Link für dieses YouTube-Video – optional mit fester Sprache, Startzeit oder den aktuell bearbeiteten Kapiteln.",
+    "generatedUrlLabel": "Freigabe-URL",
+    "charCount": "{{count}} Zeichen",
+    "copyButton": "URL kopieren",
+    "copiedButton": "Kopiert",
+    "lockLocaleLabel": "Anzeigesprache festlegen ({{language}})",
+    "autoImportOptionLabel": "Kapitel aus Beschreibung automatisch laden",
+    "startTimeLabel": "Startzeit (optional)",
+    "startTimePlaceholder": "01:30 oder 90",
+    "useCurrentTimeButton": "Aktuell ({{timecode}})",
+    "clearStartTime": "Leeren",
+    "startTimeInvalid": "Sekunden oder mm:ss eingeben (z. B. 90 oder 01:30)",
+    "includeChaptersLabel": {
+      "one": "Aktuell bearbeitetes Kapitel einschließen ({{count}})",
+      "other": "Aktuell bearbeitete Kapitel einschließen ({{count}})"
+    },
+    "includeChaptersEmpty": "Aktuell bearbeitete Kapitel einschließen (derzeit 0)",
+    "includeChaptersPrivacyNote": "Kapitel werden komprimiert im URL-Fragment #c=... gespeichert und niemals an einen Server gesendet (hat Vorrang vor dem automatischen Beschreibungs-Import).",
+    "urlLongWarning": "Diese URL ist länger als 2.000 Zeichen und kann in manchen Chats abgeschnitten werden. Nutzen Sie bei sehr langen Listen ggf. „Text exportieren“.",
+    "urlOverLimitError": "Die Kapiteldaten sind zu groß für eine URL. Reduzieren Sie die Einträge oder teilen Sie per „Text exportieren“."
   },
   "sampleVideo": {
     "scene1Title": "01. Agenda",

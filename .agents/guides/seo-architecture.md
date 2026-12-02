@@ -34,6 +34,9 @@
 - **YouTube 取得 API（`/api/youtube/info`：`server.ts` および `api/youtube/info.ts`）**:
   - 公開動画のみを対象とした読み取り専用エンドポイント（SSRF 防止のため 11 文字の動画 ID 検証後に固定 YouTube オリジンへアクセス）。
   - クエリパラメータ `hl` で選択言語を受け取り、構造化された `errorCode` / `warningCode` を返却してフロントエンド側で現在言語のメッセージへ展開する。
+- **YouTube ディープリンク受け取り＆共有リンク発行（`src/utils/youtubeShareLink.ts`）**:
+  - 標準パラメータ `?youtube=<11文字ID>`（互換としてフル URL・`?v=`・`?url=` も受理）、任意オプション `&import=0`・`&t=<秒>`、およびサーバー非送信の URL フラグメント `#c=z1.<Base64URL>`（`deflate-raw` 圧縮・展開上限 64KB／最大 500 件ガード付き）による編集中チャプター共有に対応。
+  - YouTube 動画読込時は `history.replaceState` でアドレスバーへ `?youtube=<ID>` を自動反映（ローカル動画切替時は消去、共有 `#c=` は初回編集時に自動除去）。SEO の `canonical` URL は常にクエリなしの `/` または `/<locale>/` を維持する。
 
 ---
 

@@ -110,6 +110,7 @@
     "audioPrefix": "音声:",
     "audioNone": "なし",
     "inspectYouTubeDescription": "概要欄を確認",
+    "shareYouTubeLink": "共有リンク",
     "frameAnalysisProgress": "フレーム解析 {{percent}}%",
     "frameMapCount": "フレーム対応表 {{count}}f",
     "youtubeLoaded": "YouTube読込済",
@@ -274,6 +275,7 @@
   "youtubeModal": {
     "modalTitle": "YouTube URL読み込み・概要欄参照",
     "tabLoadAnother": "別のYouTube URLを読み込む",
+    "tabShareLink": "リンク発行",
     "tabInspectDescription": "現在の動画の概要欄を確認 ({{count}}件検出)",
     "loadDesc": "公開されているYouTube動画のURL（通常動画・ライブアーカイブ・短縮URL等）を入力してください。動画の再生とあわせて、概要欄に記載されているチャプターリストを読み込みます（読み取り専用・YouTube側の書き換えは行いません）。",
     "urlInputLabel": "YouTube動画URL または 動画ID",
@@ -371,7 +373,29 @@
     "youtubeChaptersReimported": "概要欄から {{count}} 件のチャプターを再読み込みしました。",
     "youtubeRestrictedWithReason": "YouTubeの応答制限により一部の詳細を取得できませんでした（{{reason}}）",
     "youtubeRestrictedPrivate": "この動画は非公開または年齢・ログイン制限により概要欄を取得できませんでした。",
-    "youtubeDescriptionFetchFailed": "YouTubeページからの概要欄取得に失敗したため、基本情報のみで読み込みます。"
+    "youtubeDescriptionFetchFailed": "YouTubeページからの概要欄取得に失敗したため、基本情報のみで読み込みます。",
+    "youtubeSharedChaptersLoaded": "共有リンクから {{count}} 件のチャプターを読み込みました。",
+    "youtubeSharedChaptersInvalid": "共有リンク内のチャプターデータを読み込めなかったため、動画のみ読み込みました。"
+  },
+  "youtubeShare": {
+    "issueLinkButton": "リンク発行",
+    "panelDesc": "このYouTube動画を直接開けるURLを発行します。言語・開始位置・編集中のチャプター内容も必要に応じて含められます。",
+    "generatedUrlLabel": "共有用URL",
+    "charCount": "{{count}}文字",
+    "copyButton": "URLをコピー",
+    "copiedButton": "コピーしました",
+    "lockLocaleLabel": "表示言語を固定する（{{language}}）",
+    "autoImportOptionLabel": "概要欄のチャプターを自動読込する",
+    "startTimeLabel": "開始位置（任意）",
+    "startTimePlaceholder": "例: 01:30 / 90",
+    "useCurrentTimeButton": "現在位置（{{timecode}}）",
+    "clearStartTime": "クリア",
+    "startTimeInvalid": "秒数または 01:30 形式で入力してください",
+    "includeChaptersLabel": "編集中のチャプターを含める（{{count}}件）",
+    "includeChaptersEmpty": "編集中のチャプターを含める（現在0件）",
+    "includeChaptersPrivacyNote": "チャプター内容はURLの #c=... 内に圧縮して埋め込まれ、サーバーには送信されません（共有リンク側が概要欄より優先されます）。",
+    "urlLongWarning": "URLが2,000文字を超えています。一部のチャットやSNSではリンクが途中で切れる場合があるため、必要に応じて「テキスト出力」もご活用ください。",
+    "urlOverLimitError": "チャプターデータが大きすぎてURLに収まりません。チャプター数を減らすか「テキスト出力」で共有してください。"
   },
   "sampleVideo": {
     "scene1Title": "01. アジェンダ",

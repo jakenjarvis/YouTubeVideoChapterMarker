@@ -60,6 +60,14 @@ import {
   type YouTubeApiWarningCode,
   type YouTubeVideoInfoResponse,
 } from './utils/youtube';
+import {
+  clearSharedChapterHashFromAddressBar,
+  clearYouTubeFromAddressBar,
+  decodeSharedChapters,
+  parseIncomingYouTubeLink,
+  syncAddressBarForYouTube,
+  type SharedChapterItem,
+} from './utils/youtubeShareLink';
 import { LoadingView } from './components/LoadingView';
 import { MetadataBar } from './components/MetadataBar';
 import { TimecodeDisplay } from './components/TimecodeDisplay';
@@ -77,7 +85,7 @@ import {
   YouTubePlayerView,
   type YouTubePlayerController,
 } from './components/YouTubePlayerView';
-import { YouTubeUrlModal } from './components/YouTubeUrlModal';
+import { YouTubeUrlModal, type YouTubeModalTab } from './components/YouTubeUrlModal';
 import { LanguageSelector } from './components/LanguageSelector';
 import { getActiveLocale, translate, translatePlural, useI18n } from './i18n';
 
@@ -233,12 +241,17 @@ export default function App() {
   const [isMuted, setIsMuted] = useState<boolean>(readInitialMuted);
   const lastNonZeroVolumeRef = useRef<number>(volume > 0 ? volume : 1);
 
-  // YouTube loading & notification state
+  // YouTube loading, deep-link & notification state
   const [isYouTubeLoading, setIsYouTubeLoading] = useState(false);
   const [isYouTubeModalOpen, setIsYouTubeModalOpen] = useState(false);
-  const [youTubeModalInitialTab, setYouTubeModalInitialTab] = useState<'load' | 'description'>('load');
+  const [youTubeModalInitialTab, setYouTubeModalInitialTab] = useState<YouTubeModalTab>('load');
   const [youTubeModalError, setYouTubeModalError] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const pendingYouTubeStartSecRef = useRef<number | null>(null);
+  const hasHydratedSharedHashRef = useRef<boolean>(false);
+  const hydratedSharedEntriesRef = useRef<ChapterEntry[] | null>(null);
+  const isResnappingEntriesRef = useRef<boolean>(false);
+  const didHandleInitialDeepLinkRef = useRef<boolean>(false);
 
   // Unified Order-Preserving Chapters (supports timed chapters, untitled markers, & untimed title rows in order)
   const [entries, setEntries] = useState<ChapterEntry[]>([]);
@@ -867,6 +880,10 @@ export default function App() {
 
     // Reset state cleanly for the new video
     sourceTypeRef.current = 'local';
+    pendingYouTubeStartSecRef.current = null;
+    hasHydratedSharedHashRef.current = false;
+    hydratedSharedEntriesRef.current = null;
+    clearYouTubeFromAddressBar();
     setErrorMessage(null);
     setStatusNotice(null);
     setVideoUrl(newUrl);
@@ -1030,9 +1047,18 @@ export default function App() {
     }
   }, [handleSelectFile]);
 
-  // Load YouTube Video URL + Read-Only Description Chapter List
+  // Load YouTube Video URL + Read-Only Description Chapter List (or Shared Link Chapters)
   const handleLoadYouTubeUrl = useCallback(
-    async (url: string, autoImportChapters: boolean) => {
+    async (
+      url: string,
+      autoImportChapters: boolean,
+      options?: {
+        startSec?: number | null;
+        sharedEntries?: SharedChapterItem[] | null;
+        sharedDecodeFailed?: boolean;
+        preserveChapterHash?: boolean;
+      }
+    ) => {
       setErrorMessage(null);
       setYouTubeModalError(null);
       setIsYouTubeLoading(true);
@@ -1192,9 +1218,31 @@ export default function App() {
           analyzedFrameCount: frames.length,
         }));
 
-        // Populate unified entries from YouTube description chapter list when enabled
+        // Populate unified entries from shared link payload (#c=) or YouTube description chapters
+        const hasSharedEntries = Boolean(options?.sharedEntries && options.sharedEntries.length > 0);
         const loadedEntries: ChapterEntry[] = [];
-        if (autoImportChapters && payload.chapters.length > 0) {
+        if (hasSharedEntries && options?.sharedEntries) {
+          for (const item of options.sharedEntries) {
+            if (item.timeSec !== null) {
+              const clampedSec = Math.max(0, Math.min(durationSec, item.timeSec));
+              const idx = findFrameIndexByTime(frames, clampedSec);
+              const entry = frames[idx];
+              loadedEntries.push({
+                id: createId('mk'),
+                frameIndex: entry ? entry.frameIndex : idx,
+                timeSec: entry ? entry.timeSec : clampedSec,
+                title: item.title.trim(),
+              });
+            } else if (item.title.trim().length > 0) {
+              loadedEntries.push({
+                id: createId('mk'),
+                frameIndex: null,
+                timeSec: null,
+                title: item.title.trim(),
+              });
+            }
+          }
+        } else if (autoImportChapters && payload.chapters.length > 0) {
           for (const ch of payload.chapters) {
             const clampedSec = Math.max(0, Math.min(durationSec, ch.timeSec));
             const idx = findFrameIndexByTime(frames, clampedSec);
@@ -1207,6 +1255,25 @@ export default function App() {
             });
           }
         }
+
+        const requestedStartSec =
+          typeof options?.startSec === 'number' && Number.isFinite(options.startSec) && options.startSec > 0
+            ? options.startSec
+            : null;
+        pendingYouTubeStartSecRef.current = requestedStartSec;
+        if (requestedStartSec !== null && frames.length > 0) {
+          const preClamped = Math.max(0, Math.min(durationSec, requestedStartSec));
+          const preIdx = findFrameIndexByTime(frames, preClamped);
+          const preEntry = frames[preIdx];
+          if (preEntry) {
+            setCurrentFrameIndex(preEntry.frameIndex);
+            setCurrentTimeSec(preEntry.timeSec);
+          }
+        }
+
+        const preserveHash = Boolean(options?.preserveChapterHash && hasSharedEntries && loadedEntries.length > 0);
+        hasHydratedSharedHashRef.current = preserveHash;
+        hydratedSharedEntriesRef.current = preserveHash ? loadedEntries : null;
 
         setEntries(loadedEntries);
         setSessionScratchpad({});
@@ -1221,12 +1288,20 @@ export default function App() {
         setIsYouTubeModalOpen(false);
         setAppMode('edit');
 
+        syncAddressBarForYouTube(payload.videoId, { preserveChapterHash: preserveHash });
+
         const localizedWarning = translateYouTubeApiWarning(
           payload.warningCode,
           payload.warningDetail,
           payload.warning
         );
-        if (localizedWarning) {
+        if (options?.sharedDecodeFailed) {
+          setStatusNotice(translate('notices.youtubeSharedChaptersInvalid'));
+        } else if (hasSharedEntries && loadedEntries.length > 0) {
+          setStatusNotice(
+            translatePlural('notices.youtubeSharedChaptersLoaded', loadedEntries.length)
+          );
+        } else if (localizedWarning) {
           setStatusNotice(localizedWarning);
         } else if (autoImportChapters && loadedEntries.length > 0) {
           const sourceLabel =
@@ -1256,6 +1331,60 @@ export default function App() {
     []
   );
 
+  // Automatically open YouTube video (and optional start time / shared chapters) from incoming link
+  useEffect(() => {
+    if (didHandleInitialDeepLinkRef.current) return;
+    didHandleInitialDeepLinkRef.current = true;
+    if (typeof window === 'undefined') return;
+
+    const incoming = parseIncomingYouTubeLink(window.location.search, window.location.hash);
+    if (!incoming) return;
+
+    if (!incoming.videoId) {
+      setErrorMessage(translate('errors.invalidYouTubeUrl'));
+      clearYouTubeFromAddressBar();
+      return;
+    }
+
+    const targetVideoId = incoming.videoId;
+    if (incoming.sharedChaptersToken) {
+      void decodeSharedChapters(incoming.sharedChaptersToken).then((decoded) => {
+        if (decoded.ok) {
+          void handleLoadYouTubeUrl(targetVideoId, false, {
+            startSec: incoming.startSec,
+            sharedEntries: decoded.entries,
+            preserveChapterHash: true,
+          });
+        } else {
+          void handleLoadYouTubeUrl(targetVideoId, incoming.autoImportChapters, {
+            startSec: incoming.startSec,
+            sharedDecodeFailed: true,
+            preserveChapterHash: false,
+          });
+        }
+      });
+    } else {
+      void handleLoadYouTubeUrl(targetVideoId, incoming.autoImportChapters, {
+        startSec: incoming.startSec,
+      });
+    }
+  }, [handleLoadYouTubeUrl]);
+
+  // Clear stale #c=... shared chapter hash once the user edits chapters
+  useEffect(() => {
+    if (!hasHydratedSharedHashRef.current) return;
+    if (isResnappingEntriesRef.current) {
+      isResnappingEntriesRef.current = false;
+      hydratedSharedEntriesRef.current = entries;
+      return;
+    }
+    if (entries !== hydratedSharedEntriesRef.current) {
+      hasHydratedSharedHashRef.current = false;
+      hydratedSharedEntriesRef.current = null;
+      clearSharedChapterHashFromAddressBar();
+    }
+  }, [entries]);
+
   // Sync exact YouTube duration & title/author from IFrame Player and re-snap markers cleanly
   const handleYouTubePlayerReady = useCallback(
     async (playerDurationSec: number, info?: { title?: string; author?: string }) => {
@@ -1278,50 +1407,59 @@ export default function App() {
         });
       }
 
-      if (!Number.isFinite(playerDurationSec) || playerDurationSec <= 0) return;
+      if (Number.isFinite(playerDurationSec) && playerDurationSec > 0) {
+        const currentDuration = metadata?.durationSec ?? 0;
+        if (Math.abs(currentDuration - playerDurationSec) > 1.0 || frameMapRef.current.length <= 60) {
+          const fps = metadata?.averageFps || 30;
+          const controller = new AbortController();
+          const frames = await buildUniformFrameMap(
+            playerDurationSec,
+            fps,
+            () => {},
+            controller.signal
+          );
+          frameMapRef.current = frames;
+          analyzedMaxTimeRef.current = playerDurationSec;
+          setMetadata((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  durationSec: playerDurationSec,
+                  estimatedTotalFrames: frames.length,
+                }
+              : prev
+          );
+          setProgress((prev) => ({
+            ...prev,
+            frameIndexPercent: 100,
+            frameIndexDone: true,
+            analyzedMaxTimeSec: playerDurationSec,
+            analyzedFrameCount: frames.length,
+          }));
+          if (hasHydratedSharedHashRef.current) {
+            isResnappingEntriesRef.current = true;
+          }
+          setEntries((prev) =>
+            prev.map((item) => {
+              if (item.timeSec === null) return item;
+              const clampedSec = Math.max(0, Math.min(playerDurationSec, item.timeSec));
+              const idx = findFrameIndexByTime(frames, clampedSec);
+              const entry = frames[idx];
+              return entry
+                ? { ...item, frameIndex: entry.frameIndex, timeSec: entry.timeSec }
+                : item;
+            })
+          );
+        }
+      }
 
-      const currentDuration = metadata?.durationSec ?? 0;
-      if (Math.abs(currentDuration - playerDurationSec) > 1.0 || frameMapRef.current.length <= 60) {
-        const fps = metadata?.averageFps || 30;
-        const controller = new AbortController();
-        const frames = await buildUniformFrameMap(
-          playerDurationSec,
-          fps,
-          () => {},
-          controller.signal
-        );
-        frameMapRef.current = frames;
-        analyzedMaxTimeRef.current = playerDurationSec;
-        setMetadata((prev) =>
-          prev
-            ? {
-                ...prev,
-                durationSec: playerDurationSec,
-                estimatedTotalFrames: frames.length,
-              }
-            : prev
-        );
-        setProgress((prev) => ({
-          ...prev,
-          frameIndexPercent: 100,
-          frameIndexDone: true,
-          analyzedMaxTimeSec: playerDurationSec,
-          analyzedFrameCount: frames.length,
-        }));
-        setEntries((prev) =>
-          prev.map((item) => {
-            if (item.timeSec === null) return item;
-            const clampedSec = Math.max(0, Math.min(playerDurationSec, item.timeSec));
-            const idx = findFrameIndexByTime(frames, clampedSec);
-            const entry = frames[idx];
-            return entry
-              ? { ...item, frameIndex: entry.frameIndex, timeSec: entry.timeSec }
-              : item;
-          })
-        );
+      if (pendingYouTubeStartSecRef.current !== null) {
+        const targetStart = pendingYouTubeStartSecRef.current;
+        pendingYouTubeStartSecRef.current = null;
+        seekToTime(targetStart);
       }
     },
-    [metadata?.averageFps, metadata?.durationSec]
+    [metadata?.averageFps, metadata?.durationSec, seekToTime]
   );
 
   const handleYouTubePlaybackStateChange = useCallback((state: 'playing' | 'paused' | 'ended') => {
@@ -1901,6 +2039,15 @@ export default function App() {
                     }
                   : undefined
               }
+              onOpenYouTubeShare={
+                metadata.sourceType === 'youtube' && metadata.youtubeVideoId
+                  ? () => {
+                      setYouTubeModalError(null);
+                      setYouTubeModalInitialTab('share');
+                      setIsYouTubeModalOpen(true);
+                    }
+                  : undefined
+              }
             />
           )}
 
@@ -2168,18 +2315,21 @@ export default function App() {
         onClose={() => setIsTextExportOpen(false)}
       />
 
-      {/* YouTube URL Loader & Read-Only Description Viewer Popup */}
+      {/* YouTube URL Loader, Read-Only Description Viewer & Share Link Popup */}
       <YouTubeUrlModal
         key={`${isYouTubeModalOpen}-${youTubeModalInitialTab}-${metadata?.youtubeVideoId ?? ''}`}
         isOpen={isYouTubeModalOpen}
         initialTab={youTubeModalInitialTab}
         isLoading={isYouTubeLoading}
         errorMessage={youTubeModalError}
+        currentVideoId={metadata?.youtubeVideoId}
         currentYouTubeUrl={metadata?.youtubeUrl}
         currentTitle={metadata?.fileName}
         currentDescription={metadata?.youtubeDescription}
+        currentTimeSec={currentTimeSec}
+        currentEntries={entries}
         onClose={() => setIsYouTubeModalOpen(false)}
-        onSubmitUrl={handleLoadYouTubeUrl}
+        onSubmitUrl={(url, autoImport) => void handleLoadYouTubeUrl(url, autoImport)}
         onReimportFromDescription={handleReimportFromYouTubeDescription}
       />
 

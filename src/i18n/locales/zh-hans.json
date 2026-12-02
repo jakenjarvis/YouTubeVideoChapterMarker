@@ -110,6 +110,7 @@
     "audioPrefix": "音频：",
     "audioNone": "无",
     "inspectYouTubeDescription": "查看简介",
+    "shareYouTubeLink": "分享链接",
     "frameAnalysisProgress": "帧分析 {{percent}}%",
     "frameMapCount": "帧表 {{count}}f",
     "youtubeLoaded": "YouTube 已就绪",
@@ -274,6 +275,7 @@
   "youtubeModal": {
     "modalTitle": "加载 YouTube 链接与查看简介",
     "tabLoadAnother": "加载其他 YouTube 链接",
+    "tabShareLink": "生成链接",
     "tabInspectDescription": "查看当前视频简介（检测到 {{count}} 条）",
     "loadDesc": "请输入公开的 YouTube 视频链接（普通视频、直播回放或短链接均可）。将同时加载视频播放并读取简介中的章节列表（只读模式，不会修改 YouTube 原内容）。",
     "urlInputLabel": "YouTube 视频链接或视频 ID",
@@ -371,7 +373,29 @@
     "youtubeChaptersReimported": "已从简介重新导入 {{count}} 条章节。",
     "youtubeRestrictedWithReason": "受 YouTube 响应限制，无法获取部分详细信息（{{reason}}）",
     "youtubeRestrictedPrivate": "该视频为私享视频或受年龄／登录限制，无法获取简介内容。",
-    "youtubeDescriptionFetchFailed": "无法从 YouTube 页面获取简介，仅加载基本信息。"
+    "youtubeDescriptionFetchFailed": "无法从 YouTube 页面获取简介，仅加载基本信息。",
+    "youtubeSharedChaptersLoaded": "已从分享链接加载 {{count}} 条章节。",
+    "youtubeSharedChaptersInvalid": "无法解析分享链接中的章节数据，已仅加载视频。"
+  },
+  "youtubeShare": {
+    "issueLinkButton": "生成链接",
+    "panelDesc": "生成可直接打开此 YouTube 视频的编辑器链接，支持锁定语言、起始时间以及嵌入当前编辑中的章节。",
+    "generatedUrlLabel": "分享链接",
+    "charCount": "{{count}} 字符",
+    "copyButton": "复制链接",
+    "copiedButton": "已复制",
+    "lockLocaleLabel": "锁定显示语言（{{language}}）",
+    "autoImportOptionLabel": "自动导入简介中的章节",
+    "startTimeLabel": "起始位置（可选）",
+    "startTimePlaceholder": "如 01:30 或 90",
+    "useCurrentTimeButton": "当前位置（{{timecode}}）",
+    "clearStartTime": "清除",
+    "startTimeInvalid": "请输入秒数或 mm:ss 格式（如 90 或 01:30）",
+    "includeChaptersLabel": "包含当前编辑中的章节（{{count}} 条）",
+    "includeChaptersEmpty": "包含当前编辑中的章节（当前 0 条）",
+    "includeChaptersPrivacyNote": "章节数据会压缩并嵌入 URL 的 #c=... 片段中，不会发送到任何服务器（优先于简介自动导入）。",
+    "urlLongWarning": "此链接超过 2,000 字符，在部分聊天应用中可能被截断。超长列表建议配合「导出文本」使用。",
+    "urlOverLimitError": "章节数据过大，无法放入链接。请减少条目或通过「导出文本」分享。"
   },
   "sampleVideo": {
     "scene1Title": "01. 议程",

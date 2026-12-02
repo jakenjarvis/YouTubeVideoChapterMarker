@@ -8,12 +8,14 @@ interface MetadataBarProps {
   metadata: VideoMetadata;
   progress: AnalysisProgress;
   onInspectYouTubeDescription?: () => void;
+  onOpenYouTubeShare?: () => void;
 }
 
 export const MetadataBar: React.FC<MetadataBarProps> = ({
   metadata,
   progress,
   onInspectYouTubeDescription,
+  onOpenYouTubeShare,
 }) => {
   const { t, formatNumber } = useI18n();
   const isBgProcessing = !progress.frameIndexDone || progress.sceneDetectStatus === 'running';
@@ -75,6 +77,18 @@ export const MetadataBar: React.FC<MetadataBarProps> = ({
               className="text-amber-300 hover:text-amber-200 underline underline-offset-2 transition-colors whitespace-nowrap cursor-pointer"
             >
               {t('metadataBar.inspectYouTubeDescription')}
+            </button>
+          </>
+        )}
+        {isYouTube && onOpenYouTubeShare && (
+          <>
+            <span aria-hidden="true" className="text-[#454E5E]">·</span>
+            <button
+              type="button"
+              onClick={onOpenYouTubeShare}
+              className="text-sky-300 hover:text-sky-200 underline underline-offset-2 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {t('metadataBar.shareYouTubeLink')}
             </button>
           </>
         )}

@@ -1,17 +1,24 @@
 import React, { useState } from 'react';
 import { X, Youtube, Loader2, FileText, Download, AlertCircle } from 'lucide-react';
+import type { ChapterEntry } from '../types/video';
 import { extractYouTubeVideoId, parseChaptersFromDescription } from '../utils/youtube';
 import { formatTimecodeHMS } from '../utils/timecode';
+import { YouTubeShareLinkPanel } from './YouTubeShareLinkPanel';
 import { useI18n } from '../i18n';
+
+export type YouTubeModalTab = 'load' | 'description' | 'share';
 
 interface YouTubeUrlModalProps {
   isOpen: boolean;
-  initialTab?: 'load' | 'description';
+  initialTab?: YouTubeModalTab;
   isLoading: boolean;
   errorMessage: string | null;
+  currentVideoId?: string;
   currentYouTubeUrl?: string;
   currentTitle?: string;
   currentDescription?: string;
+  currentTimeSec?: number;
+  currentEntries?: readonly ChapterEntry[];
   onClose: () => void;
   onSubmitUrl: (url: string, autoImportChapters: boolean) => void;
   onReimportFromDescription?: (replaceExisting: boolean) => void;
@@ -22,9 +29,12 @@ export const YouTubeUrlModal: React.FC<YouTubeUrlModalProps> = ({
   initialTab = 'load',
   isLoading,
   errorMessage,
+  currentVideoId,
   currentYouTubeUrl,
   currentTitle,
   currentDescription,
+  currentTimeSec,
+  currentEntries,
   onClose,
   onSubmitUrl,
   onReimportFromDescription,
@@ -32,7 +42,7 @@ export const YouTubeUrlModal: React.FC<YouTubeUrlModalProps> = ({
   const { t, tp } = useI18n();
   const [urlInput, setUrlInput] = useState(currentYouTubeUrl ?? '');
   const [autoImport, setAutoImport] = useState(true);
-  const [activeTab, setActiveTab] = useState<'load' | 'description'>(initialTab);
+  const [activeTab, setActiveTab] = useState<YouTubeModalTab>(initialTab);
   const [replaceOnReimport, setReplaceOnReimport] = useState(false);
 
   if (!isOpen) return null;
@@ -82,11 +92,11 @@ export const YouTubeUrlModal: React.FC<YouTubeUrlModalProps> = ({
         {/* Optional tab switcher when a YouTube video is already loaded */}
         {currentYouTubeUrl && (
           <div className="px-6 pt-4">
-            <div className="grid grid-cols-2 gap-1 p-1 bg-[#0D0F12] border border-[#222731] rounded-lg">
+            <div className="grid grid-cols-3 gap-1 p-1 bg-[#0D0F12] border border-[#222731] rounded-lg">
               <button
                 type="button"
                 onClick={() => setActiveTab('load')}
-                className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-2 text-xs font-medium rounded-md transition-colors truncate cursor-pointer ${
                   activeTab === 'load'
                     ? 'bg-[#222834] text-amber-300'
                     : 'text-[#94A0B2] hover:text-[#F3F5F8]'
@@ -97,13 +107,24 @@ export const YouTubeUrlModal: React.FC<YouTubeUrlModalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('description')}
-                className={`px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-2 text-xs font-medium rounded-md transition-colors truncate cursor-pointer ${
                   activeTab === 'description'
                     ? 'bg-[#222834] text-amber-300'
                     : 'text-[#94A0B2] hover:text-[#F3F5F8]'
                 }`}
               >
                 {tp('youtubeModal.tabInspectDescription', extractedFromCurrent.length)}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('share')}
+                className={`px-3 py-2 text-xs font-medium rounded-md transition-colors truncate cursor-pointer ${
+                  activeTab === 'share'
+                    ? 'bg-[#222834] text-sky-300'
+                    : 'text-[#94A0B2] hover:text-[#F3F5F8]'
+                }`}
+              >
+                {t('youtubeModal.tabShareLink')}
               </button>
             </div>
           </div>
@@ -181,6 +202,23 @@ export const YouTubeUrlModal: React.FC<YouTubeUrlModalProps> = ({
                 </button>
               </div>
             </form>
+          ) : activeTab === 'share' && currentVideoId ? (
+            <div className="space-y-4">
+              <YouTubeShareLinkPanel
+                videoId={currentVideoId}
+                currentTimeSec={currentTimeSec}
+                entries={currentEntries}
+              />
+              <div className="flex items-center justify-end pt-2 border-t border-[#222731]">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2 text-xs font-medium text-[#CBD5E1] hover:bg-[#222834] rounded-md transition-colors cursor-pointer"
+                >
+                  {t('common.close')}
+                </button>
+              </div>
+            </div>
           ) : (
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs text-[#94A0B2]">

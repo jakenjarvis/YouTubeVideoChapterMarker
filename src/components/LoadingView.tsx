@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { Film, Upload, Sparkles, AlertCircle, Loader2, ArrowRight, Youtube, Download, ChevronDown, BookOpen } from 'lucide-react';
+import { Film, Upload, Sparkles, AlertCircle, Loader2, ArrowRight, Youtube, Download, ChevronDown, BookOpen, Link2 } from 'lucide-react';
 import type { AnalysisProgress, AppMode, VideoMetadata } from '../types/video';
 import { formatFileSize, formatTimecodeHMS } from '../utils/timecode';
 import { extractYouTubeVideoId } from '../utils/youtube';
+import { YouTubeShareLinkPanel } from './YouTubeShareLinkPanel';
 import { useI18n } from '../i18n';
 
 interface LoadingViewProps {
@@ -36,6 +37,7 @@ export const LoadingView: React.FC<LoadingViewProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const [youtubeUrlInput, setYoutubeUrlInput] = useState('');
   const [autoImportChapters, setAutoImportChapters] = useState(true);
+  const [isSharePanelOpen, setIsSharePanelOpen] = useState(false);
   const detectedYouTubeId = extractYouTubeVideoId(youtubeUrlInput);
 
   const handleFiles = (files: FileList | null) => {
@@ -276,6 +278,20 @@ export const LoadingView: React.FC<LoadingViewProps> = ({
               className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-[#0D0F12] border border-[#2C3340] focus:border-amber-400/70 rounded-md text-[#F8FAFC] placeholder:text-[#566071] focus:outline-none font-mono-tabular"
             />
             <button
+              type="button"
+              disabled={!detectedYouTubeId || isYouTubeLoading}
+              aria-expanded={Boolean(detectedYouTubeId && isSharePanelOpen)}
+              onClick={() => setIsSharePanelOpen((prev) => !prev)}
+              className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-md border disabled:opacity-40 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed ${
+                detectedYouTubeId && isSharePanelOpen
+                  ? 'text-sky-200 bg-[#182230] border-sky-400/60'
+                  : 'text-[#CBD5E1] hover:text-[#F8FAFC] bg-[#1A1F28] hover:bg-[#222834] border-[#2C3444]'
+              }`}
+            >
+              <Link2 className="w-3.5 h-3.5 shrink-0" />
+              {t('youtubeShare.issueLinkButton')}
+            </button>
+            <button
               type="submit"
               disabled={!detectedYouTubeId || isYouTubeLoading}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#0D0F12] bg-amber-400 hover:bg-amber-300 rounded-md disabled:opacity-40 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
@@ -310,6 +326,17 @@ export const LoadingView: React.FC<LoadingViewProps> = ({
               </span>
             )}
           </div>
+
+          {detectedYouTubeId && isSharePanelOpen && (
+            <div className="mt-4 pt-4 border-t border-[#222731]">
+              <YouTubeShareLinkPanel
+                key={`${detectedYouTubeId}-${autoImportChapters}`}
+                videoId={detectedYouTubeId}
+                defaultAutoImport={autoImportChapters}
+                compact
+              />
+            </div>
+          )}
         </form>
 
         {/* Error feedback */}

@@ -110,6 +110,7 @@
     "audioPrefix": "音訊：",
     "audioNone": "無",
     "inspectYouTubeDescription": "檢視資訊欄",
+    "shareYouTubeLink": "分享連結",
     "frameAnalysisProgress": "影格分析 {{percent}}%",
     "frameMapCount": "影格表 {{count}}f",
     "youtubeLoaded": "YouTube 已就緒",
@@ -274,6 +275,7 @@
   "youtubeModal": {
     "modalTitle": "載入 YouTube 網址與檢視資訊欄",
     "tabLoadAnother": "載入其他 YouTube 網址",
+    "tabShareLink": "產生連結",
     "tabInspectDescription": "檢視目前影片資訊欄（偵測到 {{count}} 筆）",
     "loadDesc": "請輸入公開的 YouTube 影片網址（一般影片、直播存檔或短網址皆可）。將同時載入影片播放與資訊欄中的章節清單（唯讀模式，不會修改 YouTube 原內容）。",
     "urlInputLabel": "YouTube 影片網址或影片 ID",
@@ -371,7 +373,29 @@
     "youtubeChaptersReimported": "已從資訊欄重新匯入 {{count}} 筆章節。",
     "youtubeRestrictedWithReason": "受限於 YouTube 回應限制，無法取得部分詳細資訊（{{reason}}）",
     "youtubeRestrictedPrivate": "此影片為私人影片或受年齡／登入限制，無法取得資訊欄內容。",
-    "youtubeDescriptionFetchFailed": "無法從 YouTube 頁面擷取資訊欄，僅載入基本資訊。"
+    "youtubeDescriptionFetchFailed": "無法從 YouTube 頁面擷取資訊欄，僅載入基本資訊。",
+    "youtubeSharedChaptersLoaded": "已從分享連結載入 {{count}} 筆章節。",
+    "youtubeSharedChaptersInvalid": "無法解析分享連結中的章節資料，已僅載入影片。"
+  },
+  "youtubeShare": {
+    "issueLinkButton": "產生連結",
+    "panelDesc": "產生可直接開啟此 YouTube 影片的編輯器網址，支援鎖定語言、起始位置以及嵌入目前編輯中的章節。",
+    "generatedUrlLabel": "分享網址",
+    "charCount": "{{count}} 字元",
+    "copyButton": "複製網址",
+    "copiedButton": "已複製",
+    "lockLocaleLabel": "鎖定顯示語言（{{language}}）",
+    "autoImportOptionLabel": "自動匯入資訊欄中的章節",
+    "startTimeLabel": "起始位置（選填）",
+    "startTimePlaceholder": "如 01:30 或 90",
+    "useCurrentTimeButton": "目前位置（{{timecode}}）",
+    "clearStartTime": "清除",
+    "startTimeInvalid": "請輸入秒數或 mm:ss 格式（如 90 或 01:30）",
+    "includeChaptersLabel": "包含目前編輯中的章節（{{count}} 筆）",
+    "includeChaptersEmpty": "包含目前編輯中的章節（目前 0 筆）",
+    "includeChaptersPrivacyNote": "章節資料會壓縮並嵌入網址的 #c=... 片段中，不會傳送到任何伺服器（優先於資訊欄自動匯入）。",
+    "urlLongWarning": "此網址超過 2,000 字元，在部分通訊軟體中可能會被截斷。超長清單建議搭配「匯出文字」使用。",
+    "urlOverLimitError": "章節資料過大，無法放入網址。請減少項目或透過「匯出文字」分享。"
   },
   "sampleVideo": {
     "scene1Title": "01. 議程",

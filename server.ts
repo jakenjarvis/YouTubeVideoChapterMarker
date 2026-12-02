@@ -21,9 +21,9 @@ const APP_VERSION = (() => {
     const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'package.json'), 'utf-8')) as {
       version?: string;
     };
-    return pkg.version ?? '1.11.0';
+    return pkg.version ?? '1.12.0';
   } catch {
-    return '1.11.0';
+    return '1.12.0';
   }
 })();
 

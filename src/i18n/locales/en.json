@@ -116,6 +116,7 @@
     "audioPrefix": "Audio:",
     "audioNone": "None",
     "inspectYouTubeDescription": "View Description",
+    "shareYouTubeLink": "Share Link",
     "frameAnalysisProgress": "Frame Map {{percent}}%",
     "frameMapCount": "Frame Map {{count}}f",
     "youtubeLoaded": "YouTube Ready",
@@ -298,6 +299,7 @@
   "youtubeModal": {
     "modalTitle": "Load YouTube URL & Inspect Description",
     "tabLoadAnother": "Load Another YouTube URL",
+    "tabShareLink": "Share Link",
     "tabInspectDescription": {
       "one": "Description ({{count}} chapter)",
       "other": "Description ({{count}} chapters)"
@@ -410,7 +412,35 @@
     },
     "youtubeRestrictedWithReason": "Some video details could not be retrieved due to YouTube restrictions ({{reason}})",
     "youtubeRestrictedPrivate": "Could not fetch the description because this video is private or age/login restricted.",
-    "youtubeDescriptionFetchFailed": "Could not fetch the description from YouTube; loaded with basic info only."
+    "youtubeDescriptionFetchFailed": "Could not fetch the description from YouTube; loaded with basic info only.",
+    "youtubeSharedChaptersLoaded": {
+      "one": "Loaded {{count}} chapter from the shared link.",
+      "other": "Loaded {{count}} chapters from the shared link."
+    },
+    "youtubeSharedChaptersInvalid": "Could not decode the chapter data in the shared link; loaded the video instead."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "Share Link",
+    "panelDesc": "Generate a direct link to open this YouTube video in the editor, with optional language lock, start time, or your current chapter draft.",
+    "generatedUrlLabel": "Shareable URL",
+    "charCount": "{{count}} chars",
+    "copyButton": "Copy URL",
+    "copiedButton": "Copied",
+    "lockLocaleLabel": "Lock display language ({{language}})",
+    "autoImportOptionLabel": "Auto-import description chapters",
+    "startTimeLabel": "Start time (optional)",
+    "startTimePlaceholder": "01:30 or 90",
+    "useCurrentTimeButton": "Current ({{timecode}})",
+    "clearStartTime": "Clear",
+    "startTimeInvalid": "Enter seconds or mm:ss (e.g. 90 or 01:30)",
+    "includeChaptersLabel": {
+      "one": "Include current editing chapter ({{count}})",
+      "other": "Include current editing chapters ({{count}})"
+    },
+    "includeChaptersEmpty": "Include current editing chapters (0 currently)",
+    "includeChaptersPrivacyNote": "Chapters are compressed into the URL #c=... fragment and never sent to any server (takes priority over description auto-import).",
+    "urlLongWarning": "This URL exceeds 2,000 characters and may be truncated in some chat apps. Consider using Export Text for very long lists.",
+    "urlOverLimitError": "The chapter data is too large to fit in a URL. Reduce entries or share via Export Text."
   },
   "sampleVideo": {
     "scene1Title": "01. Agenda",

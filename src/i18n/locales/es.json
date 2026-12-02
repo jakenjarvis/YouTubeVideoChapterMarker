@@ -116,6 +116,7 @@
     "audioPrefix": "Audio:",
     "audioNone": "Ninguno",
     "inspectYouTubeDescription": "Ver descripción",
+    "shareYouTubeLink": "Compartir enlace",
     "frameAnalysisProgress": "Mapa frames {{percent}}%",
     "frameMapCount": "Mapa {{count}}f",
     "youtubeLoaded": "YouTube listo",
@@ -298,6 +299,7 @@
   "youtubeModal": {
     "modalTitle": "Cargar URL de YouTube y ver descripción",
     "tabLoadAnother": "Cargar otra URL de YouTube",
+    "tabShareLink": "Crear enlace",
     "tabInspectDescription": {
       "one": "Descripción ({{count}} capítulo)",
       "other": "Descripción ({{count}} capítulos)"
@@ -410,7 +412,35 @@
     },
     "youtubeRestrictedWithReason": "No se pudieron obtener algunos detalles por restricciones de YouTube ({{reason}})",
     "youtubeRestrictedPrivate": "No se pudo obtener la descripción porque este video es privado o tiene restricción de edad o inicio de sesión.",
-    "youtubeDescriptionFetchFailed": "No se pudo obtener la descripción de YouTube; se cargó solo con la información básica."
+    "youtubeDescriptionFetchFailed": "No se pudo obtener la descripción de YouTube; se cargó solo con la información básica.",
+    "youtubeSharedChaptersLoaded": {
+      "one": "Se cargó {{count}} capítulo desde el enlace compartido.",
+      "other": "Se cargaron {{count}} capítulos desde el enlace compartido."
+    },
+    "youtubeSharedChaptersInvalid": "No se pudieron leer los capítulos del enlace compartido; se cargó solo el video."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "Crear enlace",
+    "panelDesc": "Genera un enlace directo para abrir este video de YouTube en el editor, con idioma fijo, tiempo de inicio o tus capítulos actuales.",
+    "generatedUrlLabel": "URL para compartir",
+    "charCount": "{{count}} caracteres",
+    "copyButton": "Copiar URL",
+    "copiedButton": "Copiado",
+    "lockLocaleLabel": "Fijar idioma ({{language}})",
+    "autoImportOptionLabel": "Importar capítulos de la descripción automáticamente",
+    "startTimeLabel": "Inicio (opcional)",
+    "startTimePlaceholder": "01:30 o 90",
+    "useCurrentTimeButton": "Actual ({{timecode}})",
+    "clearStartTime": "Limpiar",
+    "startTimeInvalid": "Ingresa segundos o mm:ss (ej. 90 o 01:30)",
+    "includeChaptersLabel": {
+      "one": "Incluir capítulo en edición ({{count}})",
+      "other": "Incluir capítulos en edición ({{count}})"
+    },
+    "includeChaptersEmpty": "Incluir capítulos en edición (0 actualmente)",
+    "includeChaptersPrivacyNote": "Los capítulos se comprimen en el fragmento #c=... de la URL y nunca se envían a ningún servidor (tienen prioridad sobre la importación automática).",
+    "urlLongWarning": "Esta URL supera los 2,000 caracteres y algunas apps podrían recortarla. Usa «Exportar texto» para listas muy largas.",
+    "urlOverLimitError": "Los datos de capítulos son demasiado grandes para una URL. Reduce las entradas o comparte con «Exportar texto»."
   },
   "sampleVideo": {
     "scene1Title": "01. Agenda",

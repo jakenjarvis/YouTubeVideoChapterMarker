@@ -110,6 +110,7 @@
     "audioPrefix": "오디오:",
     "audioNone": "없음",
     "inspectYouTubeDescription": "설명란 보기",
+    "shareYouTubeLink": "공유 링크",
     "frameAnalysisProgress": "프레임 분석 {{percent}}%",
     "frameMapCount": "프레임 맵 {{count}}f",
     "youtubeLoaded": "YouTube 준비됨",
@@ -274,6 +275,7 @@
   "youtubeModal": {
     "modalTitle": "YouTube URL 불러오기 및 설명란 확인",
     "tabLoadAnother": "다른 YouTube URL 불러오기",
+    "tabShareLink": "링크 만들기",
     "tabInspectDescription": "현재 동영상 설명란 확인 ({{count}}개 감지)",
     "loadDesc": "공개된 YouTube 동영상 URL(일반 동영상·라이브 다시보기·단축 URL 등)을 입력하세요. 영상 재생과 함께 설명란에 적힌 챕터 목록을 불러옵니다 (읽기 전용이며 YouTube에 수정 사항을 반영하지 않습니다).",
     "urlInputLabel": "YouTube 동영상 URL 또는 동영상 ID",
@@ -371,7 +373,29 @@
     "youtubeChaptersReimported": "설명란에서 {{count}}개의 챕터를 다시 불러왔습니다.",
     "youtubeRestrictedWithReason": "YouTube 응답 제한으로 일부 정보를 가져오지 못했습니다 ({{reason}})",
     "youtubeRestrictedPrivate": "비공개이거나 연령·로그인 제한이 걸린 동영상이라 설명란을 가져오지 못했습니다.",
-    "youtubeDescriptionFetchFailed": "YouTube 페이지에서 설명란을 가져오지 못해 기본 정보만으로 불러옵니다."
+    "youtubeDescriptionFetchFailed": "YouTube 페이지에서 설명란을 가져오지 못해 기본 정보만으로 불러옵니다.",
+    "youtubeSharedChaptersLoaded": "공유 링크에서 {{count}}개의 챕터를 불러왔습니다.",
+    "youtubeSharedChaptersInvalid": "공유 링크의 챕터 데이터를 읽지 못해 동영상만 불러왔습니다."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "링크 만들기",
+    "panelDesc": "이 YouTube 동영상을 편집기에서 바로 열 수 있는 URL을 생성합니다. 언어 고정, 시작 위치, 편집 중인 챕터도 함께 포함할 수 있습니다.",
+    "generatedUrlLabel": "공유용 URL",
+    "charCount": "{{count}}자",
+    "copyButton": "URL 복사",
+    "copiedButton": "복사됨",
+    "lockLocaleLabel": "표시 언어 고정 ({{language}})",
+    "autoImportOptionLabel": "설명란 챕터 자동 불러오기",
+    "startTimeLabel": "시작 위치 (선택)",
+    "startTimePlaceholder": "예: 01:30 / 90",
+    "useCurrentTimeButton": "현재 위치 ({{timecode}})",
+    "clearStartTime": "지우기",
+    "startTimeInvalid": "초 또는 mm:ss 형식으로 입력하세요 (예: 90, 01:30)",
+    "includeChaptersLabel": "편집 중인 챕터 포함 ({{count}}개)",
+    "includeChaptersEmpty": "편집 중인 챕터 포함 (현재 0개)",
+    "includeChaptersPrivacyNote": "챕터 내용은 URL의 #c=... 프래그먼트에 압축되어 저장되며 서버로 전송되지 않습니다 (설명란 자동 불러오기보다 우선합니다).",
+    "urlLongWarning": "URL이 2,000자를 초과하여 일부 메신저에서 잘릴 수 있습니다. 긴 목록은 「텍스트 출력」을 함께 활용하세요.",
+    "urlOverLimitError": "챕터 데이터가 너무 커서 URL에 담을 수 없습니다. 항목을 줄이거나 「텍스트 출력」으로 공유하세요."
   },
   "sampleVideo": {
     "scene1Title": "01. 아젠다",

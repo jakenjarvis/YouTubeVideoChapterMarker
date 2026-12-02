@@ -110,6 +110,7 @@
     "audioPrefix": "Audio:",
     "audioNone": "Tidak ada",
     "inspectYouTubeDescription": "Lihat Deskripsi",
+    "shareYouTubeLink": "Bagikan Tautan",
     "frameAnalysisProgress": "Analisis Frame {{percent}}%",
     "frameMapCount": "Peta Frame {{count}}f",
     "youtubeLoaded": "YouTube Siap",
@@ -274,6 +275,7 @@
   "youtubeModal": {
     "modalTitle": "Muat URL YouTube & Lihat Deskripsi",
     "tabLoadAnother": "Muat URL YouTube Lain",
+    "tabShareLink": "Buat Tautan",
     "tabInspectDescription": "Deskripsi ({{count}} chapter)",
     "loadDesc": "Masukkan URL video YouTube publik (video reguler, rekaman live, atau tautan pendek). Memuat pemutar sekaligus mengambil daftar chapter dari deskripsi (hanya baca; tidak mengubah apa pun di YouTube).",
     "urlInputLabel": "URL Video YouTube atau ID Video",
@@ -371,7 +373,29 @@
     "youtubeChaptersReimported": "Berhasil mengimpor ulang {{count}} chapter dari deskripsi.",
     "youtubeRestrictedWithReason": "Sebagian detail tidak dapat diambil karena pembatasan YouTube ({{reason}})",
     "youtubeRestrictedPrivate": "Deskripsi tidak dapat diambil karena video bersifat pribadi atau dibatasi usia/login.",
-    "youtubeDescriptionFetchFailed": "Gagal mengambil deskripsi dari YouTube; dimuat dengan informasi dasar saja."
+    "youtubeDescriptionFetchFailed": "Gagal mengambil deskripsi dari YouTube; dimuat dengan informasi dasar saja.",
+    "youtubeSharedChaptersLoaded": "Memuat {{count}} chapter dari tautan yang dibagikan.",
+    "youtubeSharedChaptersInvalid": "Data chapter dalam tautan tidak dapat dibaca; hanya video yang dimuat."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "Buat Tautan",
+    "panelDesc": "Buat tautan langsung untuk membuka video YouTube ini di editor, dengan opsi kunci bahasa, waktu mulai, atau draf chapter saat ini.",
+    "generatedUrlLabel": "URL untuk Dibagikan",
+    "charCount": "{{count}} karakter",
+    "copyButton": "Salin URL",
+    "copiedButton": "Tersalin",
+    "lockLocaleLabel": "Kunci bahasa tampilan ({{language}})",
+    "autoImportOptionLabel": "Impor chapter deskripsi otomatis",
+    "startTimeLabel": "Waktu mulai (opsional)",
+    "startTimePlaceholder": "01:30 atau 90",
+    "useCurrentTimeButton": "Saat ini ({{timecode}})",
+    "clearStartTime": "Hapus",
+    "startTimeInvalid": "Masukkan detik atau mm:ss (mis. 90 atau 01:30)",
+    "includeChaptersLabel": "Sertakan chapter yang sedang diedit ({{count}})",
+    "includeChaptersEmpty": "Sertakan chapter yang sedang diedit (saat ini 0)",
+    "includeChaptersPrivacyNote": "Chapter dikompresi ke fragmen URL #c=... dan tidak pernah dikirim ke server mana pun (diprioritaskan di atas impor deskripsi otomatis).",
+    "urlLongWarning": "URL ini melebihi 2.000 karakter dan mungkin terpotong di beberapa aplikasi pesan. Gunakan Ekspor Teks untuk daftar sangat panjang.",
+    "urlOverLimitError": "Data chapter terlalu besar untuk dimasukkan ke URL. Kurangi jumlah baris atau bagikan via Ekspor Teks."
   },
   "sampleVideo": {
     "scene1Title": "01. Agenda",

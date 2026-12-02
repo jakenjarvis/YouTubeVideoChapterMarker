@@ -124,6 +124,7 @@
     "audioPrefix": "الصوت:",
     "audioNone": "بدون",
     "inspectYouTubeDescription": "عرض الوصف",
+    "shareYouTubeLink": "رابط المشاركة",
     "frameAnalysisProgress": "خريطة الإطارات {{percent}}%",
     "frameMapCount": "خريطة الإطارات ⁦{{count}}f⁩",
     "youtubeLoaded": "YouTube جاهز",
@@ -330,6 +331,7 @@
   "youtubeModal": {
     "modalTitle": "تحميل رابط YouTube ومعاينة الوصف",
     "tabLoadAnother": "تحميل رابط YouTube آخر",
+    "tabShareLink": "إنشاء رابط",
     "tabInspectDescription": {
       "zero": "الوصف ({{count}} فصل)",
       "one": "الوصف (فصل واحد)",
@@ -462,7 +464,43 @@
     },
     "youtubeRestrictedWithReason": "تعذر جلب بعض تفاصيل الفيديو بسبب قيود YouTube ({{reason}})",
     "youtubeRestrictedPrivate": "تعذر جلب الوصف لأن هذا الفيديو خاص أو مقيّد بالعمر أو يتطلب تسجيل الدخول.",
-    "youtubeDescriptionFetchFailed": "تعذر جلب الوصف من YouTube؛ تم التحميل بالمعلومات الأساسية فقط."
+    "youtubeDescriptionFetchFailed": "تعذر جلب الوصف من YouTube؛ تم التحميل بالمعلومات الأساسية فقط.",
+    "youtubeSharedChaptersLoaded": {
+      "zero": "تم تحميل {{count}} فصل من رابط المشاركة.",
+      "one": "تم تحميل فصل واحد من رابط المشاركة.",
+      "two": "تم تحميل فصلين من رابط المشاركة.",
+      "few": "تم تحميل {{count}} فصول من رابط المشاركة.",
+      "many": "تم تحميل {{count}} فصلًا من رابط المشاركة.",
+      "other": "تم تحميل {{count}} فصل من رابط المشاركة."
+    },
+    "youtubeSharedChaptersInvalid": "تعذر فك تشفير بيانات الفصول في رابط المشاركة؛ تم تحميل الفيديو فقط."
+  },
+  "youtubeShare": {
+    "issueLinkButton": "إنشاء رابط",
+    "panelDesc": "أنشئ رابطًا مباشرًا لفتح فيديو YouTube هذا في المحرر، مع إمكانية تثبيت اللغة أو تحديد وقت البدء أو تضمين الفصول قيد التحرير.",
+    "generatedUrlLabel": "رابط المشاركة",
+    "charCount": "{{count}} حرف",
+    "copyButton": "نسخ الرابط",
+    "copiedButton": "تم النسخ",
+    "lockLocaleLabel": "تثبيت لغة العرض ({{language}})",
+    "autoImportOptionLabel": "استيراد فصول الوصف تلقائيًا",
+    "startTimeLabel": "وقت البدء (اختياري)",
+    "startTimePlaceholder": "01:30 / 90",
+    "useCurrentTimeButton": "الوقت الحالي (⁦{{timecode}}⁩)",
+    "clearStartTime": "مسح",
+    "startTimeInvalid": "أدخل الثواني أو تنسيق ⁦01:30⁩",
+    "includeChaptersLabel": {
+      "zero": "تضمين الفصول قيد التحرير ({{count}})",
+      "one": "تضمين الفصل قيد التحرير ({{count}})",
+      "two": "تضمين الفصلين قيد التحرير ({{count}})",
+      "few": "تضمين الفصول قيد التحرير ({{count}})",
+      "many": "تضمين الفصول قيد التحرير ({{count}})",
+      "other": "تضمين الفصول قيد التحرير ({{count}})"
+    },
+    "includeChaptersEmpty": "تضمين الفصول قيد التحرير (لا توجد فصول حاليًا)",
+    "includeChaptersPrivacyNote": "تُضغط بيانات الفصول داخل جزء الرابط ⁦#c=...⁩ ولا تُرسل أبدًا إلى أي خادم (ولها الأولوية على الاستيراد التلقائي للوصف).",
+    "urlLongWarning": "يتجاوز طول الرابط 2,000 حرف وقد يُقتطع في بعض تطبيقات المحادثة. يمكنك استخدام «تصدير نص» للقوائم الطويلة جدًا.",
+    "urlOverLimitError": "بيانات الفصول كبيرة جدًا بحيث لا تتسع داخل رابط. قلّل العناصر أو شاركها عبر «تصدير نص»."
   },
   "sampleVideo": {
     "scene1Title": "01. جدول الأعمال",
